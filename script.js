@@ -1,7 +1,7 @@
 "use strict";
 
 const account1 = {
-  owner: "Jay shankar",
+  owner: "User 1",
   movements: [200, 450, -400, 3000, -650, -130, 70, 1300],
   interestRate: 1.2, // %
   pin: 1111,
@@ -9,7 +9,7 @@ const account1 = {
 };
 
 const account2 = {
-  owner: "Narendra Modi",
+  owner: "User 2",
   movements: [5000, 3400, -150, -790, -3210, -1000, 8500, -30],
   interestRate: 1.5,
   pin: 2222,
@@ -17,7 +17,7 @@ const account2 = {
 };
 
 const account3 = {
-  owner: "Shashi Tharoor",
+  owner: "User 3",
   movements: [200, -200, 340, -300, -20, 50, 400, -460],
   interestRate: 0.7,
   pin: 3333,
@@ -25,15 +25,15 @@ const account3 = {
 };
 
 const account4 = {
-  owner: "Sakshi Soni",
+  owner: "User 4",
   movements: [3200, 1500, -1200, -900, 2100],
   interestRate: 0.7,
   pin: 4444,
-  type: "standared",
+  type: "standard",
 };
 
 const account5 = {
-  owner: "Amitabh Bachchan",
+  owner: "User 5",
   movements: [430, 1000, 700, 50, 90],
   interestRate: 1,
   pin: 5555,
@@ -41,7 +41,7 @@ const account5 = {
 };
 
 const account6 = {
-  owner: "Leonel Messi",
+  owner: "User 6",
   movements: [4500, 2300, -1800, 700, -1500],
   interestRate: 1.9,
   pin: 6666,
@@ -49,7 +49,7 @@ const account6 = {
 };
 
 const account7 = {
-  owner: "Rajpal Yadav",
+  owner: "User 7",
   movements: [120, 3000, 1400, -500, -900],
   interestRate: 2,
   pin: 7777,
@@ -57,7 +57,7 @@ const account7 = {
 };
 
 const account8 = {
-  owner: "Ishow Speed",
+  owner: "User 8",
   movements: [4100, -1100, 300, -700, 1600],
   interestRate: 1.68,
   pin: 8888,
@@ -65,7 +65,7 @@ const account8 = {
 };
 
 const account9 = {
-  owner: "Unkown Vyakti",
+  owner: "User 9",
   movements: [2200, 1900, -1300, -800, 2500],
   interestRate: 1.8,
   pin: 9999,
@@ -73,7 +73,7 @@ const account9 = {
 };
 
 const account10 = {
-  owner: "Pari Khwaja",
+  owner: "User 10",
   movements: [300, 3700, -1700, -1400, 4200],
   interestRate: 1,
   pin: 1234,
@@ -170,11 +170,8 @@ const calcDisplaySummary = function (acc) {
 
 const createUsernames = function (accs) {
   accs.forEach(function (acc) {
-    acc.username = acc.owner
-      .toLowerCase()
-      .split(" ")
-      .map((name) => name[0])
-      .join("");
+    const [first, second = ""] = acc.owner.toLowerCase().split(" ");
+    acc.username = first[0] + second;
   });
 };
 createUsernames(accounts);
@@ -203,9 +200,7 @@ btnLogin.addEventListener("click", function (e) {
 
   if (currentAccount?.pin === Number(inputLoginPin.value)) {
     // Display UI and message
-    labelWelcome.textContent = `Welcome back, ${
-      currentAccount.owner.split(" ")[0]
-    }`;
+    labelWelcome.textContent = `Welcome back, ${currentAccount.owner}`;
     containerApp.style.opacity = 1;
 
     // Clear input fields
